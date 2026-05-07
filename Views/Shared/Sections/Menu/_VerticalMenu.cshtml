@@ -1,0 +1,250 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using KarnelTravelGuide.Areas.Identity.Data
+@using Microsoft.EntityFrameworkCore
+@inject Microsoft.AspNetCore.Identity.UserManager<KarnelTravelGuideUser> UserManager
+@inject KarnelTravelGuideContext DbContext
+@{
+    TempData.Keep();
+    var currentRoute = ViewContext.RouteData;
+    var controller = currentRoute.Values["controller"]?.ToString()?.ToLower();
+    var action = currentRoute.Values["action"]?.ToString()?.ToLower();
+    var isAdminDashboard = controller == "admin" && action == "dashboard";
+    var isAdminUsers = controller == "admin" && (action == "users" || action == "createuser" || action == "edituser" || action == "viewuser");
+    var isAdminPendingUsers = controller == "admin" && action == "pendingusers";
+    var isGuiderDashboard = controller == "guider" && action == "dashboard";
+    var isGuiderCreatePackage = controller == "guider" && action == "createpackage";
+    var isGuiderCreateTransport = controller == "guider" && action == "createtransportationservice";
+    var isGuiderAddTouristPoint = controller == "guider" && action == "addtouristpoint";
+    var isVendorDashboard = controller == "vendor" && action == "dashboard";
+    var isVendorCreateHotel = controller == "vendor" && action == "createhotel";
+    var isVendorCreateRestaurant = controller == "vendor" && action == "createrestaurant";
+    var isVendorCreateResort = controller == "vendor" && action == "createresort";
+    var isVendorEditHotel = controller == "vendor" && action == "edithotel";
+    var isVendorEditRestaurant = controller == "vendor" && action == "editrestaurant";
+    var isVendorEditResort = controller == "vendor" && action == "editresort";
+    var isVendorCompleteHotelBooking = controller == "vendor" && action == "completehotelbooking";
+    var isVendorCompleteRestaurantBooking = controller == "vendor" && action == "completerestaurantbooking";
+    var isVendorCompleteResortBooking = controller == "vendor" && action == "completeresortbooking";
+    var isCustomerDashboard = controller == "user" && action == "dashboard";
+    var isCustomerBookTransportation = controller == "user" && action == "booktransportationservice";
+    var isCustomerBookHotel = controller == "user" && action == "bookhotel";
+    var isCustomerBookRestaurant = controller == "user" && action == "bookrestaurant";
+    var isCustomerBookResort = controller == "user" && action == "bookresort";
+    var isCustomerBookPackage = controller == "user" && action == "bookpackage";
+    var isCustomerSearch = controller == "search" && action == "index";
+    var pendingUsersCount = await DbContext.Users.CountAsync(u => !u.IsApproved && u.PendingUserType != null);
+}
+@{
+    var user = await UserManager.GetUserAsync(User);
+    var isAdmin = user != null && await UserManager.IsInRoleAsync(user, "Admin");
+    var isGuider = user != null && await UserManager.IsInRoleAsync(user, "Guider");
+    var isVendor = user != null && await UserManager.IsInRoleAsync(user, "Vendor");
+    var isCustomer = user != null && await UserManager.IsInRoleAsync(user, "Customer");
+}
+<aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme">
+    <div class="app-brand demo">
+        <a href="/" class="app-brand-link">
+            <span class="app-brand-logo demo">@await Html.PartialAsync("../_Partials/_Macros")</span>
+            <span class="app-brand-text demo menu-text fw-bold ms-2">@TempData.Peek("appName")</span>
+        </a>
+        <a href="javascript:void(0);" class="layout-menu-toggle menu-link text-large ms-auto">
+            <i class="bx bx-chevron-left bx-sm align-middle"></i>
+        </a>
+    </div>
+    <div class="menu-inner-shadow"></div>
+    <ul class="menu-inner py-1">
+        @if (isAdmin)
+        {
+            <li class="menu-item @(isAdminDashboard ? "active" : "")">
+                <a href="@Url.Action("Dashboard", "Admin")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                    <div>Dashboard</div>
+                </a>
+            </li>
+            <li class="menu-item @(isAdminUsers || isAdminPendingUsers ? "active open" : "")">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-user"></i>
+                    <div>User Management</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item @(action == "users" ? "active" : "")">
+                        <a href="@Url.Action("Users", "Admin")" class="menu-link">
+                            <div>All Users</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(action == "createuser" ? "active" : "")">
+                        <a href="@Url.Action("CreateUser", "Admin")" class="menu-link">
+                            <div>Create User</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(action == "pendingusers" ? "active" : "")">
+                        <a href="@Url.Action("PendingUsers", "Admin")" class="menu-link">
+                            <div>Pending Users</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="menu-item @(string.Equals(ViewData["ActivePage"]?.ToString(), "Countries", StringComparison.OrdinalIgnoreCase) ? "active open" : "")">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-map"></i>
+                    <div>Country Management</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item @(action == "countries" ? "active" : "")">
+                        <a href="@Url.Action("Countries", "Admin")" class="menu-link">
+                            <div>All Countries</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(action == "createcountry" ? "active" : "")">
+                        <a href="@Url.Action("CreateCountry", "Admin")" class="menu-link">
+                            <div>Create Country</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="menu-item @(string.Equals(ViewData["ActivePage"]?.ToString(), "Cities", StringComparison.OrdinalIgnoreCase) ? "active open" : "")">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-building"></i>
+                    <div>City Management</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item @(action == "cities" ? "active" : "")">
+                        <a href="@Url.Action("Cities", "Admin")" class="menu-link">
+                            <div>All Cities</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(action == "createcity" ? "active" : "")">
+                        <a href="@Url.Action("CreateCity", "Admin")" class="menu-link">
+                            <div>Create City</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="menu-item @(string.Equals(ViewData["ActivePage"]?.ToString(), "TouristPoints", StringComparison.OrdinalIgnoreCase) ? "active open" : "")">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-landscape"></i>
+                    <div>Tourist Point Management</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item @(action == "touristpoints" ? "active" : "")">
+                        <a href="@Url.Action("TouristPoints", "Admin")" class="menu-link">
+                            <div>All Tourist Points</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(action == "createtouristpoint" ? "active" : "")">
+                        <a href="@Url.Action("CreateTouristPoint", "Admin")" class="menu-link">
+                            <div>Create Tourist Point</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        }
+        @if (isGuider)
+        {
+            <li class="menu-item @(isGuiderDashboard ? "active" : "")">
+                <a href="@Url.Action("Dashboard", "Guider")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                    <div>Dashboard</div>
+                </a>
+            </li>
+            <li class="menu-item @(isGuiderCreatePackage ? "active" : "")">
+                <a href="@Url.Action("CreatePackage", "Guider")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-trip"></i>
+                    <div>Create Package</div>
+                </a>
+            </li>
+            <li class="menu-item @(isGuiderCreateTransport ? "active" : "")">
+                <a href="@Url.Action("CreateTransportationService", "Guider")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-bus"></i>
+                    <div>Create Transportation</div>
+                </a>
+            </li>
+            <li class="menu-item @(isGuiderAddTouristPoint ? "active" : "")">
+                <a href="@Url.Action("AddTouristPoint", "Guider")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-landscape"></i>
+                    <div>Add Tourist Point</div>
+                </a>
+            </li>
+        }
+        @if (isVendor)
+        {
+            <li class="menu-item @(isVendorDashboard ? "active" : "")">
+                <a href="@Url.Action("Dashboard", "Vendor")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                    <div>Dashboard</div>
+                </a>
+            </li>
+            <li class="menu-item @(isVendorCreateHotel || isVendorCreateRestaurant || isVendorCreateResort ? "active open" : "")">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-building"></i>
+                    <div>Create Listings</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item @(isVendorCreateHotel ? "active" : "")">
+                        <a href="@Url.Action("CreateHotel", "Vendor")" class="menu-link">
+                            <div>Create Hotel</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(isVendorCreateRestaurant ? "active" : "")">
+                        <a href="@Url.Action("CreateRestaurant", "Vendor")" class="menu-link">
+                            <div>Create Restaurant</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(isVendorCreateResort ? "active" : "")">
+                        <a href="@Url.Action("CreateResort", "Vendor")" class="menu-link">
+                            <div>Create Resort</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        }
+        @if (isCustomer)
+        {
+            <li class="menu-item @(isCustomerDashboard ? "active" : "")">
+                <a href="@Url.Action("Dashboard", "User")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-home-circle"></i>
+                    <div>Dashboard</div>
+                </a>
+            </li>
+            <li class="menu-item @(isCustomerSearch ? "active" : "")">
+                <a href="@Url.Action("Index", "Search")" class="menu-link">
+                    <i class="menu-icon tf-icons bx bx-search"></i>
+                    <div>Search</div>
+                </a>
+            </li>
+            <li class="menu-item @(isCustomerBookPackage || isCustomerBookHotel || isCustomerBookRestaurant || isCustomerBookResort || isCustomerBookTransportation ? "active open" : "")">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <i class="menu-icon tf-icons bx bx-book"></i>
+                    <div>Book Services</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item @(isCustomerBookPackage ? "active" : "")">
+                        <a href="@Url.Action("Packages", "Home")" class="menu-link">
+                            <div>Book Package</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(isCustomerBookHotel ? "active" : "")">
+                        <a href="@Url.Action("Hotels", "Home")" class="menu-link">
+                            <div>Book Hotel</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(isCustomerBookRestaurant ? "active" : "")">
+                        <a href="@Url.Action("restaurants", "Home")" class="menu-link">
+                            <div>Book Restaurant</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(isCustomerBookResort ? "active" : "")">
+                        <a href="@Url.Action("Resorts", "Home")" class="menu-link">
+                            <div>Book Resort</div>
+                        </a>
+                    </li>
+                    <li class="menu-item @(isCustomerBookTransportation ? "active" : "")">
+                        <a href="@Url.Action("TravelInfo", "Home")" class="menu-link">
+                            <div>Book Transportation</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        }
+    </ul>
+</aside>

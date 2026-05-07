@@ -1,0 +1,54 @@
+@model KarnelTravelGuide.Models.Package
+@{
+    ViewData["Title"] = Model?.Name ?? "Package Details";
+    ViewBag.ActivePage = "Packages";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Package Detail Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="mb-5">
+                    <img class="img-fluid w-100 mb-4" src="@(Model?.Image != null ? $"/storage/packages/images/{Model.Image}" : "/Content/img/default-package.jpg")" alt="@(Model?.Name ?? "Package")" style="height: 400px; object-fit: cover;">
+                    <h1>@(Model?.Name ?? "Package")</h1>
+                    <p>@(Model?.Description ?? "No description available.")</p>
+                    <p><strong>Price:</strong> $@(Model?.Price ?? 0)</p>
+                    <p><strong>Days:</strong> @(Model?.Days ?? 0)</p>
+                    <p><strong>Nights:</strong> @(Model?.Nights ?? 0)</p>
+                    <p><strong>Guider:</strong> @(Model?.Guider?.FirstName ?? "Unknown") @(Model?.Guider?.LastName ?? "")</p>
+                    <h4>Tourist Points Included:</h4>
+                    <ul>
+                        @if (Model?.PackageTouristPoints != null && Model.PackageTouristPoints.Any())
+                        {
+                            foreach (var pt in Model.PackageTouristPoints)
+                            {
+                                <li>@(pt.TouristPoint?.Name ?? "Unknown") (@(pt.TouristPoint?.City?.Name ?? "Unknown"), @(pt.TouristPoint?.City?.Country?.Name ?? "Unknown"))</li>
+                            }
+                        }
+                        else
+                        {
+                            <li>No tourist points included.</li>
+                        }
+                    </ul>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form asp-action="BookPackage" asp-controller="Packages" method="post">
+                            <input type="hidden" name="id" value="@(Model?.Id ?? Guid.Empty)" />
+                            <button type="submit" class="btn btn-primary">Book Now</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a href="@Url.Page("/Account/Login", new { area = "Identity", returnUrl = Url.Action("Details", "Packages", new { id = Model?.Id }) })" class="btn btn-primary">Login to Book</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Package Detail End -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

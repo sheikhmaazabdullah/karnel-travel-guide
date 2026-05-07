@@ -1,0 +1,267 @@
+@model KarnelTravelGuide.Models.UserDashboardViewModel
+@{
+    ViewData["Title"] = "Customer Dashboard";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+    ViewBag.ActivePage = "UserDashboard";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Customer Dashboard</h4>
+    <p>Welcome, @(User.Identity?.IsAuthenticated == true ? User.Identity.Name ?? "Customer" : "Customer")!</p>
+
+    <!-- Package Bookings Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Package Bookings</h5>
+                    <a asp-action="Packages" asp-controller="Home" class="btn btn-primary">Book a Package</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.Bookings == null || Model.Bookings.Count == 0)
+                    {
+                        <p>No package bookings found. <a asp-action="Index" asp-controller="Home">Book a package</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Package</th>
+                                        <th>Hotel</th>
+                                        <th>Location</th>
+                                        <th>Check-In</th>
+                                        <th>Check-Out</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.Bookings)
+                                    {
+                                        <tr>
+                                            <td>@booking.PackageName</td>
+                                            <td>@booking.HotelName</td>
+                                            <td>@booking.Location</td>
+                                            <td>@(booking.CheckInDate?.ToString("d MMM yyyy") ?? "N/A")</td>
+                                            <td>@(booking.CheckOutDate?.ToString("d MMM yyyy") ?? "N/A")</td>
+                                            <td>@booking.TotalCost.ToString("C")</td>
+                                            <td>@booking.Status</td>
+                                            <td>@booking.CreatedAt.ToString("d MMM yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel Bookings Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Hotel Bookings</h5>
+                    <a asp-action="Hotels" asp-controller="Home" class="btn btn-primary">Book a Hotel</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.HotelBookings == null || Model.HotelBookings.Count == 0)
+                    {
+                        <p>No hotel bookings found. <a asp-action="Hotels" asp-controller="Home">Book a hotel</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Hotel</th>
+                                        <th>City</th>
+                                        <th>Check-In</th>
+                                        <th>Check-Out</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.HotelBookings)
+                                    {
+                                        <tr>
+                                            <td>@booking.HotelName</td>
+                                            <td>@booking.CityName</td>
+                                            <td>@booking.CheckInDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.CheckOutDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.TotalCost.ToString("C")</td>
+                                            <td>@booking.Status</td>
+                                            <td>@booking.CreatedAt.ToString("d MMM yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transportation Bookings Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Transportation Bookings</h5>
+                    <a asp-action="TravelInfo" asp-controller="Home" class="btn btn-primary">Book Transportation</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.TransportationBookings == null || Model.TransportationBookings.Count == 0)
+                    {
+                        <p>No transportation bookings found. <a asp-action="TravelInfo" asp-controller="TransportationServices">Book transportation</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Service</th>
+                                        <th>Start Point</th>
+                                        <th>End Point</th>
+                                        <th>Distance (Km)</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.TransportationBookings)
+                                    {
+                                        <tr>
+                                            <td>@booking.ServiceName</td>
+                                            <td>@booking.StartPoint</td>
+                                            <td>@booking.EndPoint</td>
+                                            <td>@booking.DistanceKm</td>
+                                            <td>@booking.TotalCost.ToString("C")</td>
+                                            <td>@booking.Status</td>
+                                            <td>@booking.CreatedAt.ToString("d MMM yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurant Bookings Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Restaurant Bookings</h5>
+                    <a asp-action="Restaurants" asp-controller="Home" class="btn btn-primary">Book a Restaurant</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.RestaurantBookings == null || Model.RestaurantBookings.Count == 0)
+                    {
+                        <p>No restaurant bookings found. <a asp-action="Restaurants" asp-controller="Home">Book a restaurant</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Restaurant</th>
+                                        <th>City</th>
+                                        <th>Reservation Date</th>
+                                        <th>Guests</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.RestaurantBookings)
+                                    {
+                                        <tr>
+                                            <td>@booking.RestaurantName</td>
+                                            <td>@booking.CityName</td>
+                                            <td>@booking.ReservationDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.NumberOfGuests</td>
+                                            <td>@booking.TotalCost.ToString("C")</td>
+                                            <td>@booking.Status</td>
+                                            <td>@booking.CreatedAt.ToString("d MMM yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resort Bookings Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Resort Bookings</h5>
+                    <a asp-action="Resorts" asp-controller="Home" class="btn btn-primary">Book a Resort</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.ResortBookings == null || Model.ResortBookings.Count == 0)
+                    {
+                        <p>No resort bookings found. <a asp-action="Resorts" asp-controller="Home">Book a resort</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Resort</th>
+                                        <th>City</th>
+                                        <th>Check-In</th>
+                                        <th>Check-Out</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.ResortBookings)
+                                    {
+                                        <tr>
+                                            <td>@booking.ResortName</td>
+                                            <td>@booking.CityName</td>
+                                            <td>@booking.CheckInDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.CheckOutDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.TotalCost.ToString("C")</td>
+                                            <td>@booking.Status</td>
+                                            <td>@booking.CreatedAt.ToString("d MMM yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

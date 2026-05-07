@@ -1,0 +1,239 @@
+@model dynamic
+@{
+    ViewData["Title"] = "Vendor Dashboard";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Vendor Dashboard</h4>
+    <p>Welcome, @(User.Identity?.IsAuthenticated == true ? User.Identity.Name ?? "Vendor" : "Vendor")!</p>
+
+    <!-- Total Earnings Card -->
+    <div class="row mb-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Total Earnings</h5>
+                    <h3 class="text-primary">@Model.TotalEarnings.ToString("C")</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotels Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Hotels</h5>
+                    <a asp-action="CreateHotel" asp-controller="Vendor" class="btn btn-primary">Add Hotel</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.Hotels == null || Model.Hotels.Count == 0)
+                    {
+                        <p>No hotels found. <a asp-action="CreateHotel" asp-controller="Vendor">Add a hotel</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>City</th>
+                                        <th>Price/Night</th>
+                                        <th>Capacity</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var hotel in Model.Hotels)
+                                    {
+                                        <tr>
+                                            <td>@hotel.Name</td>
+                                            <td>@hotel.City?.Name</td>
+                                            <td>@hotel.PricePerNight.ToString("C")</td>
+                                            <td>@hotel.Capacity</td>
+                                            <td>
+                                                <a asp-action="EditHotel" asp-route-id="@hotel.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                                <form asp-action="DeleteHotel" asp-route-id="@hotel.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this hotel?');">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Restaurants Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Restaurants</h5>
+                    <a asp-action="CreateRestaurant" asp-controller="Vendor" class="btn btn-primary">Add Restaurant</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.Restaurants == null || Model.Restaurants.Count == 0)
+                    {
+                        <p>No restaurants found. <a asp-action="CreateRestaurant" asp-controller="Vendor">Add a restaurant</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>City</th>
+                                        <th>Price Range</th>
+                                        <th>Cuisine</th>
+                                        <th>Rating</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var restaurant in Model.Restaurants)
+                                    {
+                                        <tr>
+                                            <td>@restaurant.Name</td>
+                                            <td>@restaurant.City?.Name</td>
+                                            <td>@restaurant.PriceRange.ToString("C")</td>
+                                            <td>@restaurant.Cuisine</td>
+                                            <td>@restaurant.Rating</td>
+                                            <td>
+                                                <a asp-action="EditRestaurant" asp-route-id="@restaurant.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                                <form asp-action="DeleteRestaurant" asp-route-id="@restaurant.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this restaurant?');">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resorts Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your Resorts</h5>
+                    <a asp-action="CreateResort" asp-controller="Vendor" class="btn btn-primary">Add Resort</a>
+                </div>
+                <div class="card-body">
+                    @if (Model.Resorts == null || Model.Resorts.Count == 0)
+                    {
+                        <p>No resorts found. <a asp-action="CreateResort" asp-controller="Vendor">Add a resort</a> to get started.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>City</th>
+                                        <th>Price/Night</th>
+                                        <th>Capacity</th>
+                                        <th>Rating</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var resort in Model.Resorts)
+                                    {
+                                        <tr>
+                                            <td>@resort.Name</td>
+                                            <td>@resort.City?.Name</td>
+                                            <td>@resort.PricePerNight.ToString("C")</td>
+                                            <td>@resort.Capacity</td>
+                                            <td>@resort.Rating</td>
+                                            <td>
+                                                <a asp-action="EditResort" asp-route-id="@resort.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                                <form asp-action="DeleteResort" asp-route-id="@resort.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this resort?');">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hotel Bookings Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Hotel Bookings</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.HotelBookings == null || Model.HotelBookings.Count == 0)
+                    {
+                        <p>No bookings found.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Hotel</th>
+                                        <th>User</th>
+                                        <th>Check-In</th>
+                                        <th>Check-Out</th>
+                                        <th>Total Cost</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var booking in Model.HotelBookings)
+                                    {
+                                        <tr>
+                                            <td>@booking.Hotel?.Name</td>
+                                            <td>@booking.User?.Email</td>
+                                            <td>@booking.CheckInDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.CheckOutDate.ToString("d MMM yyyy")</td>
+                                            <td>@booking.TotalCost.ToString("C")</td>
+                                            <td>@booking.Status</td>
+                                            <td>
+                                                @if (booking.Status != KarnelTravelGuide.Models.HotelBookingStatus.CheckedOut)
+                                                {
+                                                    <form asp-action="CompleteHotelBooking" asp-route-id="@booking.Id" method="post" class="d-inline">
+                                                        <button type="submit" class="btn btn-sm btn-primary">Check Out</button>
+                                                    </form>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

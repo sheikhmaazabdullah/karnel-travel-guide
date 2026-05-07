@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "View User - KarnelTravelGuide";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="card">
+    <h5 class="card-header">User Details</h5>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-4 text-center">
+                @if (!string.IsNullOrEmpty(Model.ProfilePicture))
+                {
+                    <img src="~/storage/user/images/@Model.ProfilePicture" alt="Profile Picture" class="img-fluid rounded-circle mb-4" style="max-width: 150px;" />
+                }
+                else
+                {
+                    <img src="/img/avatars/1.png" alt="Default Avatar" class="img-fluid rounded-circle mb-4" style="max-width: 150px;" />
+                }
+            </div>
+            <div class="col-md-8">
+                <dl class="row">
+                    <dt class="col-sm-4">Email</dt>
+                    <dd class="col-sm-8">@Model.Email</dd>
+                    <dt class="col-sm-4">First Name</dt>
+                    <dd class="col-sm-8">@Model.FirstName</dd>
+                    <dt class="col-sm-4">Last Name</dt>
+                    <dd class="col-sm-8">@Model.LastName</dd>
+                    <dt class="col-sm-4">Gender</dt>
+                    <dd class="col-sm-8">@Model.Gender</dd>
+                    <dt class="col-sm-4">User Type</dt>
+                    <dd class="col-sm-8">@(Model.UserType ?? Model.PendingUserType ?? "N/A")</dd>
+                    <dt class="col-sm-4">Approved</dt>
+                    <dd class="col-sm-8">@(Model.IsApproved ? "Yes" : "No")</dd>
+                    @if (Model.PendingUserType == "Vendor")
+                    {
+                        <dt class="col-sm-4">Business Name</dt>
+                        <dd class="col-sm-8">@(Model.BusinessName ?? "N/A")</dd>
+                        <dt class="col-sm-4">Business Type</dt>
+                        <dd class="col-sm-8">@(Model.BusinessType ?? "N/A")</dd>
+                        <dt class="col-sm-4">Website</dt>
+                        <dd class="col-sm-8">@(Model.Website ?? "N/A")</dd>
+                    }
+                </dl>
+                <a href="@Url.Action("Users", "Admin")" class="btn btn-outline-secondary">Back to Users</a>
+                @if (!Model.IsApproved)
+                {
+                    <form asp-action="ApproveUser" asp-controller="Admin" asp-route-id="@Model.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                    </form>
+                    <form asp-action="RejectUser" asp-controller="Admin" asp-route-id="@Model.Id" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

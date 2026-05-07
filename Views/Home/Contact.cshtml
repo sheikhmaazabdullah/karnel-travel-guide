@@ -1,0 +1,111 @@
+@model KarnelTravelGuide.Models.ContactViewModel
+@{
+    ViewBag.Title = "Contact";
+    ViewBag.ActivePage = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Contact</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Contact</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<!-- Contact Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Contact</h6>
+            <h1>Contact For Any Query</h1>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="contact-form bg-white" style="padding: 30px;">
+                    @if (ViewBag.Success != null)
+                    {
+                        <div class="alert alert-success" role="alert">@ViewBag.Success</div>
+                    }
+                    <div id="success"></div>
+                    <form asp-action="Contact" asp-controller="Home" method="post" id="contactForm" novalidate="novalidate">
+                        <div class="form-row">
+                            <div class="control-group col-sm-6">
+                                <input type="text" class="form-control p-4" id="Name" name="Name" placeholder="Your Name" value="@Model?.Name" required="required" data-validation-required-message="Please enter your name" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                            <div class="control-group col-sm-6">
+                                <input type="email" class="form-control p-4" id="Email" name="Email" placeholder="Your Email" value="@Model?.Email" required="required" data-validation-required-message="Please enter your email" />
+                                <p class="help-block text-danger"></p>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <input type="text" class="form-control p-4" id="Subject" name="Subject" placeholder="Subject" value="@Model?.Subject" required="required" data-validation-required-message="Please enter a subject" />
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="control-group">
+                            <textarea class="form-control py-3 px-4" rows="5" id="Message" name="Message" placeholder="Message" required="required" data-validation-required-message="Please enter your message">@Model?.Message</textarea>
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="text-center">
+                            <button class="btn btn-primary py-3 px-4" type="submit" id="sendMessageButton">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Contact End -->
+@section Scripts {
+    <script src="~/js/jquery-3.7.1.min.js"></script>
+    <script src="~/js/jquery.validate.min.js"></script>
+    <script src="~/js/additional-methods.min.js"></script>
+    <script>
+        jQuery(document).ready(function ($) {
+            $("#contactForm").validate({
+                rules: {
+                    Name: { required: true, maxlength: 100 },
+                    Email: { required: true, email: true, maxlength: 100 },
+                    Subject: { required: true, maxlength: 200 },
+                    Message: { required: true, maxlength: 1000 }
+                },
+                messages: {
+                    Name: {
+                        required: "Please enter your name",
+                        maxlength: "Name cannot exceed 100 characters"
+                    },
+                    Email: {
+                        required: "Please enter your email",
+                        email: "Please enter a valid email address",
+                        maxlength: "Email cannot exceed 100 characters"
+                    },
+                    Subject: {
+                        required: "Please enter a subject",
+                        maxlength: "Subject cannot exceed 200 characters"
+                    },
+                    Message: {
+                        required: "Please enter your message",
+                        maxlength: "Message cannot exceed 1000 characters"
+                    }
+                },
+                errorElement: "p",
+                errorPlacement: function (error, element) {
+                    error.appendTo(element.closest(".control-group").find(".help-block"));
+                },
+                success: function (label) {
+                    label.remove();
+                }
+            });
+        });
+    </script>
+}

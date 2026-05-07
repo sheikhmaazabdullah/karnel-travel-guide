@@ -1,0 +1,49 @@
+@model KarnelTravelGuide.Models.ResortBooking
+@{
+    ViewData["Title"] = "Book Resort";
+    ViewData["ActivePage"] = "Bookings";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="py-3 mb-4"><span class="text-muted fw-light">User /</span> Book Resort</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <h5 class="card-header">Book Resort: @(Model.Resort?.Name ?? "Unknown")</h5>
+                <div class="card-body">
+                    <form asp-action="BookResort" asp-controller="User" method="post">
+                        <input type="hidden" asp-for="ResortId" />
+                        <div class="mb-3">
+                            <label asp-for="CheckInDate" class="form-label">Check-In Date</label>
+                            <input asp-for="CheckInDate" class="form-control datetimepicker-input" data-target="#checkInDate" data-toggle="datetimepicker" />
+                            <span asp-validation-for="CheckInDate" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="CheckOutDate" class="form-label">Check-Out Date</label>
+                            <input asp-for="CheckOutDate" class="form-control datetimepicker-input" data-target="#checkOutDate" data-toggle="datetimepicker" />
+                            <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Price per Night</label>
+                            <p class="form-control-static">@(Model.Resort?.PricePerNight.ToString("C") ?? "N/A")</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Book Now</button>
+                        <a asp-action="Dashboard" asp-controller="User" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $('.datetimepicker-input').datetimepicker({
+                format: 'YYYY-MM-DD'
+            });
+        });
+    </script>
+}

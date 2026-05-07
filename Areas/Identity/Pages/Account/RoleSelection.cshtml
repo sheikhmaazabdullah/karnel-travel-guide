@@ -1,0 +1,163 @@
+@page
+@model KarnelTravelGuide.Areas.Identity.Pages.Account.RoleSelectionModel
+@{
+    ViewData["Title"] = "Role Selection - KarnelTravelGuide";
+    Layout = "~/Views/Shared/_BlankLayout.cshtml";
+}
+
+@section PageStyles {
+    <link rel="stylesheet" href="~/vendor/css/pages/page-auth.css" />
+}
+
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+            <div class="card px-sm-6 px-0 w-100">
+                <div class="card-body">
+                    <div class="app-brand justify-content-center mb-4">
+                        <a href="/" class="app-brand-link gap-2">
+                            <span class="app-brand-logo demo">@await Html.PartialAsync("../_Partials/_Macros")</span>
+                            <span class="app-brand-text demo text-heading fw-bold">@TempData.Peek("appName")</span>
+                        </a>
+                    </div>
+                    <h4 class="mb-1">Complete Your @Model.Role Account 🚀</h4>
+                    <p class="mb-6">Enter details for your @Model.Role account</p>
+
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+
+                    <form id="formAuthentication" class="mb-6" asp-page="/Account/RoleSelection" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Role" />
+                        @if (Model.Role == "Vendor")
+                        {
+                            <div class="form-floating form-floating-outline mb-4">
+                                <input type="text" class="form-control" id="businessName" asp-for="Input.BusinessName" placeholder="Enter your business name" />
+                                <label for="businessName">Business Name (Optional)</label>
+                                <span asp-validation-for="Input.BusinessName" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating form-floating-outline mb-4">
+                                <input type="text" class="form-control" id="businessType" asp-for="Input.BusinessType" placeholder="Enter your business type" />
+                                <label for="businessType">Business Type (Optional)</label>
+                                <span asp-validation-for="Input.BusinessType" class="text-danger"></span>
+                            </div>
+                            <div class="form-floating form-floating-outline mb-4">
+                                <input type="url" class="form-control" id="website" asp-for="Input.Website" placeholder="Enter your website" />
+                                <label for="website">Website (Optional)</label>
+                                <span asp-validation-for="Input.Website" class="text-danger"></span>
+                            </div>
+                        }
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="file" class="form-control" id="profilePicture" asp-for="Input.ProfilePicture" accept="image/*" />
+                            <label for="profilePicture">Profile Picture (Optional)</label>
+                            <span asp-validation-for="Input.ProfilePicture" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="email" class="form-control" id="email" asp-for="Input.Email" placeholder="Enter your email" required />
+                            <label for="email">Email</label>
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="text" class="form-control" id="firstName" asp-for="Input.FirstName" placeholder="Enter your first name" required />
+                            <label for="firstName">First Name</label>
+                            <span asp-validation-for="Input.FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="text" class="form-control" id="lastName" asp-for="Input.LastName" placeholder="Enter your last name" required />
+                            <label for="lastName">Last Name</label>
+                            <span asp-validation-for="Input.LastName" class="text-danger"></span>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <select id="gender" asp-for="Input.Gender" class="form-select">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <label for="gender">Gender (Optional)</label>
+                            <span asp-validation-for="Input.Gender" class="text-danger"></span>
+                        </div>
+                        <div class="mb-4 form-password-toggle">
+                            <div class="input-group input-group-merge">
+                                <div class="form-floating form-floating-outline">
+                                    <input type="password" id="password" asp-for="Input.Password" class="form-control" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="password" required />
+                                    <label for="password">Password</label>
+                                    <span asp-validation-for="Input.Password" class="text-danger"></span>
+                                </div>
+                                <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                            </div>
+                        </div>
+                        <div class="mb-4 form-password-toggle">
+                            <div class="input-group input-group-merge">
+                                <div class="form-floating form-floating-outline">
+                                    <input type="password" id="confirmPassword" asp-for="Input.ConfirmPassword" class="form-control" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" aria-describedby="confirmPassword" required />
+                                    <label for="confirmPassword">Confirm Password</label>
+                                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+                                </div>
+                                <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary d-grid w-100 mb-4" type="submit">Sign Up</button>
+                        <a asp-page="/Account/Login" class="btn btn-outline-secondary d-grid w-100">Back to Login</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $("#formAuthentication").validate({
+                rules: {
+                    "Input.Email": {
+                        required: true,
+                        email: true
+                    },
+                    "Input.FirstName": {
+                        required: true
+                    },
+                    "Input.LastName": {
+                        required: true
+                    },
+                    "Input.Password": {
+                        required: true,
+                        minlength: 6
+                    },
+                    "Input.ConfirmPassword": {
+                        required: true,
+                        equalTo: "#password"
+                    },
+                    "Input.ProfilePicture": {
+                        accept: "image/*"
+                    }
+                },
+                messages: {
+                    "Input.Email": {
+                        required: "Please enter your email address.",
+                        email: "Please enter a valid email address."
+                    },
+                    "Input.FirstName": "Please enter your first name.",
+                    "Input.LastName": "Please enter your last name.",
+                    "Input.Password": {
+                        required: "Please enter a password.",
+                        minlength: "Password must be at least 6 characters long."
+                    },
+                    "Input.ConfirmPassword": {
+                        required: "Please confirm your password.",
+                        equalTo: "Passwords do not match."
+                    },
+                    "Input.ProfilePicture": "Please upload a valid image file (e.g., jpg, png)."
+                }
+            });
+        });
+    </script>
+}

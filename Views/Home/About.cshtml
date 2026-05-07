@@ -1,0 +1,141 @@
+@model KarnelTravelGuide.Models.HomeViewModel
+@{
+    ViewBag.Title = "About";
+    ViewBag.ActivePage = "About";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">About Us</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">About</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<!-- About Start -->
+<div class="container-fluid py-5">
+    <div class="container pt-5">
+        <div class="row">
+            <div class="col-lg-6" style="min-height: 500px;">
+                <div class="position-relative h-100">
+                    <img class="position-absolute w-100 h-100" src="@Url.Content("~/storage/home/images/about.jpg")" style="object-fit: cover;" alt="About Karnel Travels">
+                </div>
+            </div>
+            <div class="col-lg-6 pt-5 pb-lg-5">
+                <div class="about-text bg-white p-4 p-lg-5 my-lg-5">
+                    <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">About Us</h6>
+                    <h1 class="mb-3">Your Trusted Travel Partner</h1>
+                    <p>Karnel Travels specializes in seamless travel experiences, offering transportation between cities, accommodations in top hotels and resorts, and curated tour packages to iconic tourist spots. Our expert guides and competitive pricing ensure your journey is unforgettable.</p>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <img class="img-fluid" src="@Url.Content("~/storage/home/images/about-1.jpg")" alt="Tourist Spot">
+                        </div>
+                        <div class="col-6">
+                            <img class="img-fluid" src="@Url.Content("~/storage/home/images/about-2.jpg")" alt="Travel Package">
+                        </div>
+                    </div>
+                    <a href="@Url.Action("Index", "Search")" class="btn btn-primary mt-1">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+<!-- Feature Start -->
+<div class="container-fluid pb-5">
+    <div class="container pb-5">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="d-flex mb-4 mb-lg-0">
+                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary mr-3" style="height: 100px; width: 100px;">
+                        <i class="fa fa-2x fa-money-check-alt text-white"></i>
+                    </div>
+                    <div class="d-flex flex-column">
+                        <h5>Competitive Pricing</h5>
+                        <p class="m-0">Affordable travel packages and services tailored to your budget.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex mb-4 mb-lg-0">
+                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary mr-3" style="height: 100px; width: 100px;">
+                        <i class="fa fa-2x fa-award text-white"></i>
+                    </div>
+                    <div class="d-flex flex-column">
+                        <h5>Premium Services</h5>
+                        <p class="m-0">High-quality accommodations, transportation, and guided tours.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="d-flex mb-4 mb-lg-0">
+                    <div class="d-flex flex-shrink-0 align-items-center justify-content-center bg-primary mr-3" style="height: 100px; width: 100px;">
+                        <i class="fa fa-2x fa-globe text-white"></i>
+                    </div>
+                    <div class="d-flex flex-column">
+                        <h5>Global Destinations</h5>
+                        <p class="m-0">Explore tourist spots and cities worldwide with Karnel Travels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Feature End -->
+<!-- Registration Start -->
+<div class="container-fluid bg-registration py-5" style="margin: 90px 0;">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-7 mb-5 mb-lg-0">
+                <div class="mb-4">
+                    <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Special Offer</h6>
+                    <h1 class="text-white"><span class="text-primary">Exclusive Deals</span> on Your Next Adventure</h1>
+                </div>
+                <p class="text-white">
+                    Discover exclusive discounts on our curated tour packages, transportation services, and accommodations. Book now to save big on your dream vacation with Karnel Travels.
+                </p>
+                <ul class="list-inline text-white m-0">
+                    <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Customizable tour packages</li>
+                    <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Premium accommodations included</li>
+                    <li class="py-2"><i class="fa fa-check text-primary mr-3"></i>Expert-guided tours</li>
+                </ul>
+            </div>
+            <div class="col-lg-5">
+                <div class="card border-0">
+                    <div class="card-header bg-primary text-center p-4">
+                        <h1 class="text-white m-0">Sign Up Now</h1>
+                    </div>
+                    <div class="card-body rounded-bottom bg-white p-5">
+                        <form asp-area="Identity" asp-page="/Account/Register" method="post">
+                            <div class="form-group">
+                                <input type="text" class="form-control p-4" name="FirstName" placeholder="Your name" required="required" />
+                            </div>
+                            <div class="form-group">
+                                <input type="email" class="form-control p-4" name="Email" placeholder="Your email" required="required" />
+                            </div>
+                            <div class="form-group">
+                                <select class="custom-select px-4" style="height: 47px;" name="CityId" asp-items="@(new SelectList(ViewBag.Cities ?? new List<KarnelTravelGuide.Models.City>(), "Id", "Name"))">
+                                    <option selected>Select a destination</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button class="btn btn-primary btn-block py-3" type="submit">Sign Up Now</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Registration End -->

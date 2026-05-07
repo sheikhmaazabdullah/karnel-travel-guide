@@ -1,0 +1,44 @@
+@model KarnelTravelGuide.Models.Hotel
+@{
+    ViewData["Title"] = Model.Name;
+    ViewBag.ActivePage = "Hotels";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Hotel</h6>
+            <h1>@Model.Name</h1>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <img class="img-fluid rounded" src="@(Model.Image != null ? $"/storage/hotels/images/{Model.Image}" : "/Content/img/fallback.jpg")" alt="@Model.Name">
+            </div>
+            <div class="col-lg-6">
+                <h2>@Model.Name</h2>
+                @if (Model.City != null && Model.City.Country != null)
+                {
+                    <p>Location: @Model.City.Name, @Model.City.Country.Name</p>
+                }
+                else
+                {
+                    <p>Location: Not specified</p>
+                }
+                <p>@Model.Description</p>
+                <p><strong>Price per Night:</strong> @Model.PricePerNight.ToString("C")</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-action="BookHotel" asp-controller="Hotel" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn btn-primary">Book Now</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="@Url.Page("/Account/Login", new { area = "Identity", returnUrl = Url.Action("Details", "Hotels", new { id = Model.Id }) })" class="btn btn-primary">Login to Book</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

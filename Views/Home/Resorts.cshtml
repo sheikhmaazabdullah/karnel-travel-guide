@@ -1,0 +1,53 @@
+@model List<KarnelTravelGuide.Models.Resort>
+@{
+    ViewData["Title"] = "Resorts";
+    ViewBag.ActivePage = "Resorts";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Resorts</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Resorts</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Resorts</h6>
+            <h1>Explore Our Resorts</h1>
+        </div>
+        <div class="row">
+            @foreach (var resort in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(resort.Image != null ? "/storage/resorts/images/" + resort.Image : "/Content/img/fallback.jpg")" alt="@resort.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@resort.Name</h5>
+                            <p class="card-text">
+                                @(resort.City != null ? resort.City.Name : "Unknown City"),
+                                @(resort.City?.Country != null ? resort.City.Country.Name : "Unknown Country")
+                            </p>
+                            <p class="card-text">Price per Night: @resort.PricePerNight.ToString("C")</p>
+                            <p class="card-text">Capacity: @resort.Capacity</p>
+                            <p class="card-text">Rating: @resort.Rating</p>
+                            <a href="@Url.Action("Details", "Resort", new { id = resort.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

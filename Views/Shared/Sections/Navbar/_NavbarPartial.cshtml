@@ -1,0 +1,104 @@
+@* ! Brand demo (display only for navbar-full and hide on below xl) *@
+@using Microsoft.AspNetCore.Identity
+@using KarnelTravelGuide.Areas.Identity.Data
+@inject SignInManager<KarnelTravelGuideUser> SignInManager
+@inject UserManager<KarnelTravelGuideUser> UserManager
+
+@{
+    var user = SignInManager.IsSignedIn(User) ? await UserManager.GetUserAsync(User) : null;
+    var roles = user != null ? await UserManager.GetRolesAsync(user) : new List<string>();
+    var userName = user != null ? $"{user.FirstName} {user.LastName}".Trim() : "Guest";
+    var userRole = roles.Any() ? roles.First() : "User";
+    var profilePicture = user?.ProfilePicture ?? "/img/avatars/1.png";
+}
+
+@if (ViewData["navbarFull"] != null)
+{
+    <div class="navbar-brand app-brand demo d-none d-xl-flex py-0 me-4">
+        <a asp-controller="Dashboards" asp-action="Index" class="app-brand-link gap-2">
+            <span class="app-brand-logo demo">
+                @await Html.PartialAsync("../_Partials/_Macros")
+            </span>
+            <span class="app-brand-text demo menu-text fw-bold">@TempData.Peek("appName")</span>
+        </a>
+    </div>
+}
+
+@* ! Not required for layout-without-menu *@
+@if (ViewData["navbarHideToggle"] == null)
+{
+    <div class="layout-menu-toggle navbar-nav align-items-xl-center me-4 me-xl-0 d-xl-none">
+        <a class="nav-item nav-link px-0 me-xl-6" href="javascript:void(0)">
+            <i class="bx bx-menu bx-md"></i>
+        </a>
+    </div>
+}
+
+<div class="navbar-nav-right d-flex align-items-center" id="navbar-collapse">
+    <!-- Search -->
+    <div class="navbar-nav align-items-center">
+        <div class="nav-item d-flex align-items-center">
+            <i class="bx bx-search bx-md"></i>
+            <input type="text" class="form-control border-0 shadow-none ps-1 ps-sm-2" placeholder="Search..." aria-label="Search...">
+        </div>
+    </div>
+    <!-- /Search -->
+
+    <ul class="navbar-nav flex-row align-items-center ms-auto">
+        <!-- User -->
+        <li class="nav-item navbar-dropdown dropdown-user dropdown">
+            <a class="nav-link dropdown-toggle hide-arrow p-0" href="javascript:void(0);" data-bs-toggle="dropdown">
+                <div class="avatar avatar-online">
+                    <img src="~/storage/user/images/@profilePicture" alt="User avatar" class="w-px-40 h-auto rounded-circle">
+                </div>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li>
+                    <a class="dropdown-item" asp-controller="Account" asp-action="EditUser" asp-route-id="@user?.Id">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0 me-3">
+                                <div class="avatar avatar-online">
+                                    <img src="~/storage/user/images/@profilePicture" alt="User avatar" class="w-px-40 h-auto rounded-circle">
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">@userName</h6>
+                                <small class="text-muted">@userRole</small>
+                            </div>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <div class="dropdown-divider my-1"></div>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-controller="Account" asp-action="EditUser" asp-route-id="@user?.Id">
+                        <i class="bx bx-user bx-md me-2"></i>
+                        <span>My Profile</span>
+                    </a>
+                </li>
+                <li>
+                    <div class="dropdown-divider my-1"></div>
+                </li>
+                <li>
+                    <a class="dropdown-item" asp-controller="Home" asp-action="Index" asp-area="">
+                        <i class="bx bx-home bx-md me-2"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <div class="dropdown-divider my-1"></div>
+                </li>
+                <li>
+                    <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })" method="post">
+                        <a class="dropdown-item" onclick="document.getElementById('logoutForm').submit();">
+                            <i class="bx bx-power-off bx-md me-2"></i>
+                            <span>Log Out</span>
+                        </a>
+                    </form>
+                </li>
+            </ul>
+        </li>
+        <!--/ User -->
+    </ul>
+</div>

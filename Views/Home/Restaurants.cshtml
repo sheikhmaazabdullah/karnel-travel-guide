@@ -1,0 +1,53 @@
+@model List<KarnelTravelGuide.Models.Restaurant>
+@{
+    ViewData["Title"] = "Restaurants";
+    ViewBag.ActivePage = "Restaurants";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Restaurants</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Restaurants</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Restaurants</h6>
+            <h1>Explore Our Restaurants</h1>
+        </div>
+        <div class="row">
+            @foreach (var restaurant in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(restaurant.Image != null ? "/storage/restaurants/images/" + restaurant.Image : "/Content/img/fallback.jpg")" alt="@restaurant.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@restaurant.Name</h5>
+                            <p class="card-text">
+                                @(restaurant.City != null ? restaurant.City.Name : "Unknown City"),
+                                @(restaurant.City?.Country != null ? restaurant.City.Country.Name : "Unknown Country")
+                            </p>
+                            <p class="card-text">Cuisine: @restaurant.Cuisine</p>
+                            <p class="card-text">Price Range: @restaurant.PriceRange.ToString("C")</p>
+                            <p class="card-text">Rating: @restaurant.Rating</p>
+                            <a href="@Url.Action("Details", "Restaurant", new { id = restaurant.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

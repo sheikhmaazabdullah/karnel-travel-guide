@@ -1,0 +1,40 @@
+@model KarnelTravelGuide.Models.TransportationService
+@{
+    ViewData["Title"] = "Transportation Service Details";
+    ViewBag.ActivePage = "TravelInfo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Transportation Service</h6>
+            <h1>@Model.Name</h1>
+        </div>
+        <div class="row">
+            <div class="col-lg-6">
+                <img class="img-fluid" src="@(Model.Image != null ? $"/storage/transportationservices/images/{Model.Image}" : "/Content/img/fallback.jpg")" alt="@Model.Name">
+            </div>
+            <div class="col-lg-6">
+                <h3>@Model.Name</h3>
+                <p><strong>Location:</strong> @(Model.City != null ? Model.City.Name : "Unknown City"), @(Model.City?.Country != null ? Model.City.Country.Name : "Unknown Country")</p>
+                <p><strong>Rate per Km:</strong> @Model.RatePerKm.ToString("C")</p>
+                <p><strong>Guider:</strong> @(Model.Guider != null ? Model.Guider.UserName : "Unknown Guider")</p>
+                <p><strong>Description:</strong> @Model.Description</p>
+                <p><strong>Created At:</strong> @Model.CreatedAt.ToString("d MMM yyyy")</p>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-action="BookTransportation" asp-controller="TravelInfo" method="post">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <button type="submit" class="btn btn-primary">Book Now</button>
+                    </form>
+                }
+                else
+                {
+                    <a href="@Url.Page("/Account/Login", new { area = "Identity", returnUrl = Url.Action("Details", "TravelInfo", new { id = Model.Id }) })" class="btn btn-primary">Login to Book</a>
+                }
+                <a href="@Url.Action("Index", "Home")" class="btn btn-outline-secondary">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</div>

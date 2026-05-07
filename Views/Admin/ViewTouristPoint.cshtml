@@ -1,0 +1,46 @@
+@model KarnelTravelGuide.Models.TouristPoint
+@{
+    ViewData["Title"] = "View Tourist Point - KarnelTravelGuide";
+    ViewData["ActivePage"] = "TouristPoints";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+@section PageStyles {
+    <link rel="stylesheet" href="~/vendor/css/pages/page-auth.css" />
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="py-3 mb-4"><span class="text-muted fw-light">Admin /</span> View Tourist Point</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <h5 class="card-header">Tourist Point Details</h5>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Name</dt>
+                        <dd class="col-sm-9">@Model.Name</dd>
+                        <dt class="col-sm-3">City</dt>
+                        <dd class="col-sm-9">@(Model.City?.Name ?? "N/A")</dd>
+                        <dt class="col-sm-3">Country</dt>
+                        <dd class="col-sm-9">@(Model.City?.Country?.Name ?? "N/A")</dd>
+                        <dt class="col-sm-3">Description</dt>
+                        <dd class="col-sm-9">@Model.Description</dd>
+                        <dt class="col-sm-3">Image</dt>
+                        <dd class="col-sm-9">
+                            @if (!string.IsNullOrEmpty(Model.Image))
+                            {
+                                <img src="~/storage/touristpoints/images/@Model.Image" alt="Tourist Point Image" class="img-thumbnail" style="max-width: 200px;" />
+                            }
+                            else
+                            {
+                                <span>No Image</span>
+                            }
+                        </dd>
+                    </dl>
+                    <a asp-action="EditTouristPoint" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+                    <a asp-action="TouristPoints" class="btn btn-outline-secondary">Back to List</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

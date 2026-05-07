@@ -1,0 +1,163 @@
+@model KarnelTravelGuide.Controllers.AdminController.InputModel
+@{
+    ViewData["Title"] = "Edit User - KarnelTravelGuide";
+    ViewData["ActivePage"] = "Users";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+@section PageStyles {
+    <link rel="stylesheet" href="~/vendor/css/pages/page-auth.css" />
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="py-3 mb-4"><span class="text-muted fw-light">Admin /</span> Edit User</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <h5 class="card-header">Edit User Details</h5>
+                <div class="card-body">
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">@TempData["Success"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger" role="alert">@TempData["Error"]</div>
+                    }
+                    <form id="formAuthentication" asp-controller="Admin" asp-action="EditUser" method="post" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="email" asp-for="Email" placeholder="Enter email" required />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="firstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="firstName" asp-for="FirstName" placeholder="Enter first name" required />
+                            <span asp-validation-for="FirstName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="lastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="lastName" asp-for="LastName" placeholder="Enter last name" required />
+                            <span asp-validation-for="LastName" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="gender" class="form-label">Gender</label>
+                            <select id="gender" asp-for="Gender" class="form-select">
+                                <option value="">Select Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span asp-validation-for="Gender" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userType" class="form-label">User Type <span class="text-danger">*</span></label>
+                            <select id="userType" asp-for="UserType" class="form-select" required>
+                                <option value="">Select User Type</option>
+                                <option value="Admin">Admin</option>
+                                <option value="Vendor">Vendor</option>
+                                <option value="Guider">Guider</option>
+                                <option value="Customer">Customer</option>
+                            </select>
+                            <span asp-validation-for="UserType" class="text-danger"></span>
+                        </div>
+                        <div id="vendorFields" style="display: @(Model.UserType == "Vendor" ? "block" : "none");">
+                            <div class="mb-3">
+                                <label for="businessName" class="form-label">Business Name</label>
+                                <input type="text" class="form-control" id="businessName" asp-for="BusinessName" placeholder="Enter business name" />
+                                <span asp-validation-for="BusinessName" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label for="businessType" class="form-label">Business Type</label>
+                                <input type="text" class="form-control" id="businessType" asp-for="BusinessType" placeholder="Enter business type" />
+                                <span asp-validation-for="BusinessType" class="text-danger"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label for="website" class="form-label">Website</label>
+                                <input type="url" class="form-control" id="website" asp-for="Website" placeholder="Enter website" />
+                                <span asp-validation-for="Website" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="profilePicture" class="form-label">Profile Picture</label>
+                            <input type="file" class="form-control" id="profilePicture" asp-for="ProfilePicture" accept="image/*" />
+                            <span asp-validation-for="ProfilePicture" class="text-danger"></span>
+                            @if (!string.IsNullOrEmpty(Model.CurrentProfilePicture))
+                            {
+                                <img src="~/storage/user/images/@Model.CurrentProfilePicture" alt="Profile Picture" class="img-thumbnail mt-2" style="max-width: 100px;" />
+                            }
+                        </div>
+                        <div class="mb-3 form-password-toggle">
+                            <label for="password" class="form-label">New Password (Optional)</label>
+                            <div class="input-group input-group-merge">
+                                <input type="password" id="password" asp-for="Password" class="form-control" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" />
+                                <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3 form-password-toggle">
+                            <label for="confirmPassword" class="form-label">Confirm New Password (Optional)</label>
+                            <div class="input-group input-group-merge">
+                                <input type="password" id="confirmPassword" asp-for="ConfirmPassword" class="form-control" placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;" />
+                                <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>
+                            </div>
+                            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="isApproved" asp-for="IsApproved" />
+                                <label class="form-check-label" for="isApproved">Approve User</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <a asp-action="Users" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $("#formAuthentication").validate({
+                rules: {
+                    "ProfilePicture": {
+                        accept: "image/*"
+                    },
+                    "Password": {
+                        required: false,
+                        minlength: 6
+                    },
+                    "ConfirmPassword": {
+                        equalTo: "#password"
+                    }
+                },
+                messages: {
+                    "ProfilePicture": "Please upload a valid image file (e.g., jpg, png).",
+                    "ConfirmPassword": "The password and confirmation password do not match."
+                }
+            });
+
+            $("#userType").on("change", function () { // Updated .change to .on('change')
+                if ($(this).val() === "Vendor") {
+                    $("#vendorFields").show();
+                } else {
+                    $("#vendorFields").hide();
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,50 @@
+@model List<KarnelTravelGuide.Models.Hotel>
+@{
+    ViewData["Title"] = "Hotels - KarnelTravelGuide";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Hotels</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Hotels</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="py-3 mb-4"><span class="text-muted fw-light">Home /</span> Hotels</h4>
+    <div class="row g-4">
+        @foreach (var hotel in Model)
+        {
+            <div class="col-md-4">
+                <div class="card h-100">
+                    @if (!string.IsNullOrEmpty(hotel.Image))
+                    {
+                        <img src="/storage/hotels/images/@hotel.Image" class="card-img-top" alt="@hotel.Name" style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <img src="/images/placeholder.jpg" class="card-img-top" alt="No Image" style="height: 200px; object-fit: cover;" />
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@hotel.Name</h5>
+                        <p class="card-text">@(hotel.City?.Name ?? "Unknown"), @(hotel.City?.Country?.Name ?? "Unknown")</p>
+                        <p class="card-text">Price per Night: $@hotel.PricePerNight</p>
+                        <p class="card-text">Capacity: @hotel.Capacity guests</p>
+                        <a asp-controller="Hotel" asp-action="Details" asp-route-id="@hotel.Id" class="btn btn-outline-primary">View Details</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

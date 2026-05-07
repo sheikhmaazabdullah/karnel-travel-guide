@@ -1,0 +1,86 @@
+@page
+@model KarnelTravelGuide.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register - KarnelTravelGuide";
+    Layout = "~/Views/Shared/_BlankLayout.cshtml";
+}
+
+@section PageStyles {
+    <link rel="stylesheet" href="~/vendor/css/pages/page-auth.css" />
+}
+
+<div class="container-xxl">
+    <div class="authentication-wrapper authentication-basic container-p-y">
+        <div class="authentication-inner">
+            <div class="card px-sm-6 px-0 w-100">
+                <div class="card-body">
+                    <div class="app-brand justify-content-center mb-4">
+                        <a href="/" class="app-brand-link gap-2">
+                            <span class="app-brand-logo demo">@await Html.PartialAsync("../_Partials/_Macros")</span>
+                            <span class="app-brand-text demo text-heading fw-bold">@TempData.Peek("appName")</span>
+                        </a>
+                    </div>
+                    <h4 class="mb-1">Choose Your Role 🚀</h4>
+                    <p class="mb-6">Select a role to join @TempData.Peek("appName") or skip to sign up as a Customer.</p>
+
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+
+                    <form id="formAuthentication" class="mb-6" asp-page="/Account/Register" method="post">
+                        <div class="row">
+                            <div class="col-md-12 mb-4">
+                                <div class="card text-center h-100">
+                                    <div class="card-body">
+                                        <i class="bx bx-store bx-lg mb-3 text-primary"></i>
+                                        <h5 class="card-title">Vendor</h5>
+                                        <p class="card-text">Offer services like hotels or restaurants.</p>
+                                        <input type="radio" name="Input.RoleChoice" value="Vendor" class="d-none" id="vendorRadio" required />
+                                        <button type="submit" class="btn btn-primary" onclick="$('#vendorRadio').prop('checked', true);">Select Vendor</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 mb-4">
+                                <div class="card text-center h-100">
+                                    <div class="card-body">
+                                        <i class="bx bx-map bx-lg mb-3 text-primary"></i>
+                                        <h5 class="card-title">Guider</h5>
+                                        <p class="card-text">Provide guided tours and travel expertise.</p>
+                                        <input type="radio" name="Input.RoleChoice" value="Guider" class="d-none" id="guiderRadio" required />
+                                        <button type="submit" class="btn btn-primary" onclick="$('#guiderRadio').prop('checked', true);">Select Guider</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <input type="radio" name="Input.RoleChoice" value="Customer" class="d-none" id="customerRadio" />
+                            <button type="submit" class="btn btn-outline-secondary d-grid w-100" onclick="$('#customerRadio').prop('checked', true);">Skip (Register as Customer)</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $("#formAuthentication").validate({
+                rules: {
+                    "Input.RoleChoice": { required: true }
+                },
+                messages: {
+                    "Input.RoleChoice": "Please select a role or skip to register as a Customer."
+                }
+            });
+        });
+    </script>
+}

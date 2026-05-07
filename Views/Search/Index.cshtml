@@ -1,0 +1,153 @@
+@model KarnelTravelGuide.Models.SearchViewModel
+@{
+    ViewData["Title"] = "Search Results";
+    ViewBag.ActivePage = "Search";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+        <div class="container-fluid page-header">
+            <div class="container">
+                <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+                    <h3 class="display-4 text-white text-uppercase">Search Results</h3>
+                    <div class="d-inline-flex text-white">
+                        <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                        <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                        <p class="m-0 text-uppercase">Search</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+<partial name="_HomeSearchPartial" model="Model" />
+
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <!-- Tourist Points -->
+        <h2>Tourist Points</h2>
+        <hr />
+        <div class="row">
+            @foreach (var point in Model.TouristPoints)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(point.Image != null ? "/storage/touristpoints/images/" + point.Image : "/Content/img/fallback.jpg")" alt="@point.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@point.Name</h5>
+                            <p class="card-text">
+                                @(point.City != null ? point.City.Name : "Unknown City"),
+                                @(point.City?.Country != null ? point.City.Country.Name : "Unknown Country")
+                            </p>
+                            <a href="@Url.Action("Details", "Destination", new { id = point.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Hotels -->
+        <h2>Hotels</h2>
+        <hr />
+        <div class="row">
+            @foreach (var hotel in Model.Hotels)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(hotel.Image != null ? "/storage/hotels/images/" + hotel.Image : "/Content/img/fallback.jpg")" alt="@hotel.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@hotel.Name</h5>
+                            <p class="card-text">
+                                @(hotel.City != null ? hotel.City.Name : "Unknown City"),
+                                @(hotel.City?.Country != null ? hotel.City.Country.Name : "Unknown Country")
+                            </p>
+                            <a href="@Url.Action("Details", "Hotel", new { id = hotel.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Restaurants -->
+        <h2>Restaurants</h2>
+        <hr />
+        <div class="row">
+            @foreach (var restaurant in Model.Restaurants)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(restaurant.Image != null ? "/storage/restaurants/images/" + restaurant.Image : "/Content/img/fallback.jpg")" alt="@restaurant.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@restaurant.Name</h5>
+                            <p class="card-text">
+                                @(restaurant.City != null ? restaurant.City.Name : "Unknown City"),
+                                @(restaurant.City?.Country != null ? restaurant.City.Country.Name : "Unknown Country")
+                            </p>
+                            <a href="@Url.Action("Details", "Restaurant", new { id = restaurant.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Resorts -->
+        <h2>Resorts</h2>
+        <hr />
+        <div class="row">
+            @foreach (var resort in Model.Resorts)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(resort.Image != null ? "/storage/resorts/images/" + resort.Image : "/Content/img/fallback.jpg")" alt="@resort.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@resort.Name</h5>
+                            <p class="card-text">
+                                @(resort.City != null ? resort.City.Name : "Unknown City"),
+                                @(resort.City?.Country != null ? resort.City.Country.Name : "Unknown Country")
+                            </p>
+                            <a href="@Url.Action("Details", "Resort", new { id = resort.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Packages -->
+        <h2>Packages</h2>
+        <hr />
+        <div class="row">
+            @foreach (var package in Model.Packages)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(package.Image != null ? "/storage/packages/images/" + package.Image : "/Content/img/fallback.jpg")" alt="@package.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@package.Name</h5>
+                            <p class="card-text">@package.Description</p>
+                            <a href="@Url.Action("Details", "Package", new { id = package.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Transportation Services -->
+        <h2>Transportation Services</h2>
+        <hr />
+        <div class="row">
+            @foreach (var service in Model.TransportationServices)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(service.Image != null ? "/storage/transportationservices/images/" + service.Image : "/Content/img/fallback.jpg")" alt="@service.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@service.Name</h5>
+                            <p class="card-text">
+                                @(service.City != null ? service.City.Name : "Unknown City"),
+                                @(service.City?.Country != null ? service.City.Country.Name : "Unknown Country")
+                            </p>
+                            <a href="@Url.Action("Details", "TravelInfo", new { id = service.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

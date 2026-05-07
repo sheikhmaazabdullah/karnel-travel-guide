@@ -1,0 +1,58 @@
+@model KarnelTravelGuide.Models.BookingDetailsViewModel
+@{
+    ViewData["Title"] = "Booking Details";
+    ViewData["ActivePage"] = "Bookings";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="py-3 mb-4"><span class="text-muted fw-light">Admin /</span> Booking Details</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <h5 class="card-header">Booking Details</h5>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Booking ID</dt>
+                        <dd class="col-sm-9">@Model.Id</dd>
+
+                        <dt class="col-sm-3">User</dt>
+                        <dd class="col-sm-9">@Model.UserName</dd>
+
+                        <dt class="col-sm-3">Booking Type</dt>
+                        <dd class="col-sm-9">@Model.Type</dd>
+
+                        <dt class="col-sm-3">Name</dt>
+                        <dd class="col-sm-9">@Model.Name</dd>
+
+                        <dt class="col-sm-3">Location</dt>
+                        <dd class="col-sm-9">@Model.Location</dd>
+
+                        <dt class="col-sm-3">Check-In Date</dt>
+                        <dd class="col-sm-9">@(Model.CheckInDate?.ToString("d") ?? "N/A")</dd>
+
+                        <dt class="col-sm-3">Check-Out Date</dt>
+                        <dd class="col-sm-9">@(Model.CheckOutDate?.ToString("d") ?? "N/A")</dd>
+
+                        <dt class="col-sm-3">Total Cost</dt>
+                        <dd class="col-sm-9">@Model.TotalCost.ToString("C")</dd>
+
+                        <dt class="col-sm-3">Status</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge bg-label-@(Model.Status.ToString().ToLower() == "completed" ? "success" : Model.Status.ToString().ToLower() == "pending" ? "warning" : "primary")">
+                                @Model.Status
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">Created At</dt>
+                        <dd class="col-sm-9">@Model.CreatedAt.ToString("g")</dd>
+
+                        <dt class="col-sm-3">Completed At</dt>
+                        <dd class="col-sm-9">@(Model.CompletedAt?.ToString("g") ?? "N/A")</dd>
+                    </dl>
+                    <a asp-action="Dashboard" asp-controller="Admin" class="btn btn-outline-secondary">Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

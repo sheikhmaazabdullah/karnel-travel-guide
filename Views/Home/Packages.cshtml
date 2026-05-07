@@ -1,0 +1,94 @@
+@using System.Collections.Generic
+@using KarnelTravelGuide.Models
+@model List<KarnelTravelGuide.Models.Package>
+@{
+    ViewBag.Title = "Packages";
+    ViewBag.ActivePage = "Packages";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Packages</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Packages</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<!-- Packages Start -->
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Packages</h6>
+            <h1>Perfect Tour Packages</h1>
+        </div>
+        <div class="row">
+            @foreach (var package in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="package-item bg-white mb-2">
+                        <img class="img-fluid" src="@(package.Image != null ? $"/storage/packages/images/{package.Image}" : "/Content/img/default-package.jpg")" alt="@package.Name" style="height: 200px; object-fit: cover;">
+                        <div class="p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0"><i class="fa fa-map-marker-alt text-primary mr-2"></i>@(package.PackageTouristPoints.FirstOrDefault()?.TouristPoint?.City?.Name ?? "Unknown")</small>
+                                <small class="m-0"><i class="fa fa-calendar-alt text-primary mr-2"></i>@(package.Days) days</small>
+                                <small class="m-0"><i class="fa fa-user text-primary mr-2"></i>@(package.Guider?.FirstName ?? "Unknown")</small>
+                            </div>
+                            <a class="h5 text-decoration-none" href="@Url.Action("Details", "Packages", new { id = package.Id })">@package.Name</a>
+                            <div class="border-top mt-4 pt-4">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="m-0"><i class="fa fa-star text-primary mr-2"></i>4.5 <small>(250)</small></h6>
+                                    <h5 class="m-0">$@package.Price</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<!-- Packages End -->
+<!-- Destination Start -->
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Destinations</h6>
+            <h1>Explore Top Tourist Spots</h1>
+        </div>
+        <div class="row">
+            @foreach (var point in ((IEnumerable<TouristPoint>)ViewBag.TouristPoints).Take(6))
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="destination-item position-relative overflow-hidden mb-2">
+                        <img class="img-fluid" src="@(point.Image != null ? $"/storage/touristpoints/images/{point.Image}" : "/Content/img/fallback.jpg")" alt="@point.Name" style="height: 200px; object-fit: cover;">
+                        <a class="destination-overlay text-white text-decoration-none" href="@Url.Action("Details", "Destination", new { id = point.Id })">
+                            <h5 class="text-white">@point.Name</h5>
+                            <span>@(point.City != null && point.City.Country != null ? $"{point.City.Name}, {point.City.Country.Name}" : "Unknown")</span>
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<!-- Destination End -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $('.datetimepicker-input').datetimepicker({
+                format: 'YYYY-MM-DD'
+            });
+        });
+    </script>
+}

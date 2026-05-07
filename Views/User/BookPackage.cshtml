@@ -1,0 +1,60 @@
+@model KarnelTravelGuide.Models.Package
+@{
+    ViewData["Title"] = "Book Package";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Book @(Model?.Name ?? "Package")</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <img src="@(Model?.Image != null ? $"/storage/packages/images/{Model.Image}" : "/img/default-package.jpg")" class="card-img-top" alt="@(Model?.Name ?? "Package")" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <p>@(Model?.Description ?? "No description available.")</p>
+                    <p><strong>Price:</strong> $@(Model?.Price ?? 0)</p>
+                    <p><strong>Days:</strong> @(Model?.Days ?? 0)</p>
+                    <p><strong>Nights:</strong> @(Model?.Nights ?? 0)</p>
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+                    <form asp-action="BookPackage" asp-controller="User" method="post">
+                        <input type="hidden" name="id" value="@(Model?.Id ?? Guid.Empty)" />
+                        <div class="form-floating form-floating-outline mb-4">
+                            <select name="hotelId" class="form-select">
+                                <option value="">No Hotel</option>
+                                @foreach (var hotel in ViewBag.Hotels)
+                                {
+                                    <option value="@hotel.Id">@hotel.Name (@hotel.City?.Name)</option>
+                                }
+                            </select>
+                            <label for="hotelId">Select Hotel (Optional)</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="date" class="form-control" id="checkInDate" name="checkInDate" />
+                            <label for="checkInDate">Check-In Date (Optional)</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="date" class="form-control" id="checkOutDate" name="checkOutDate" />
+                            <label for="checkOutDate">Check-Out Date (Optional)</label>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Book Now</button>
+                            <a asp-action="Dashboard" asp-controller="User" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

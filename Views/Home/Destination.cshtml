@@ -1,0 +1,53 @@
+@model IEnumerable<KarnelTravelGuide.Models.TouristPoint>
+@{
+    ViewData["Title"] = "Tourist Spots";
+    ViewBag.ActivePage = "TouristSpots"; // Ensure active page is set for navigation
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Tourist Spots</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Tourist Spots</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Destinations</h6>
+            <h1>Explore Top Tourist Spots</h1>
+        </div>
+        <div class="row">
+            @foreach (var point in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(point.Image != null ? "/storage/touristpoints/images/" + point.Image : "/Content/img/fallback.jpg")" alt="@point.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@point.Name</h5>
+                            @if (point.City != null && point.City.Country != null)
+                            {
+                                <p class="card-text">@point.City.Name, @point.City.Country.Name</p>
+                            }
+                            else
+                            {
+                                <p class="card-text">Location not specified</p>
+                            }
+                            <a href="@Url.Action("Details", "Destination", new { id = point.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

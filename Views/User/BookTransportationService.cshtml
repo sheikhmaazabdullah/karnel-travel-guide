@@ -1,0 +1,47 @@
+@model KarnelTravelGuide.Models.TransportationBooking
+@{
+    ViewData["Title"] = "Book Transportation Service";
+    ViewData["ActivePage"] = "Bookings";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="py-3 mb-4"><span class="text-muted fw-light">User /</span> Book Transportation Service</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <h5 class="card-header">Book Transportation: @(Model.TransportationService?.Name ?? "Unknown")</h5>
+                <div class="card-body">
+                    <form asp-action="BookTransportationService" asp-controller="User" method="post">
+                        <input type="hidden" asp-for="TransportationServiceId" />
+                        <div class="mb-3">
+                            <label asp-for="StartPoint" class="form-label">Start Point</label>
+                            <input asp-for="StartPoint" class="form-control" />
+                            <span asp-validation-for="StartPoint" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="EndPoint" class="form-label">End Point</label>
+                            <input asp-for="EndPoint" class="form-control" />
+                            <span asp-validation-for="EndPoint" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="DistanceKm" class="form-label">Distance (Km)</label>
+                            <input asp-for="DistanceKm" class="form-control" type="number" step="0.1" min="0" />
+                            <span asp-validation-for="DistanceKm" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Rate per Km</label>
+                            <p class="form-control-static">@(Model.TransportationService?.RatePerKm.ToString("C") ?? "N/A")</p>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Book Now</button>
+                        <a asp-action="Dashboard" asp-controller="User" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

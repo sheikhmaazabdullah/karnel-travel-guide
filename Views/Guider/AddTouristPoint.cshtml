@@ -1,0 +1,58 @@
+@model KarnelTravelGuide.Models.TouristPoint
+@{
+    ViewData["Title"] = "Add Tourist Point";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Add New Tourist Point</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success" role="alert">@TempData["Success"]</div>
+                    }
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger" role="alert">@TempData["Error"]</div>
+                    }
+                    <form asp-action="AddTouristPoint" asp-controller="Guider" method="post" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="text" class="form-control" id="name" name="Name" required />
+                            <label for="name">Name</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <textarea class="form-control" id="description" name="Description" rows="4"></textarea>
+                            <label for="description">Description (Optional)</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <select class="form-select" id="cityId" name="CityId" required>
+                                <option value="">Select City</option>
+                                @foreach (var city in ViewBag.Cities)
+                                {
+                                    <option value="@city.Id">@city.Name (@city.Country.Name)</option>
+                                }
+                            </select>
+                            <label for="cityId">City</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*" />
+                            <label for="image">Image (Optional)</label>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Add Tourist Point</button>
+                            <a asp-action="Dashboard" asp-controller="Guider" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

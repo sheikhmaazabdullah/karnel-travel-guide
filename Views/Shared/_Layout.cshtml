@@ -1,0 +1,203 @@
+@using Microsoft.AspNetCore.Identity
+@using KarnelTravelGuide.Areas.Identity.Data
+
+@inject SignInManager<KarnelTravelGuideUser> SignInManager
+@inject UserManager<KarnelTravelGuideUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Karnel Travel Guide</title>
+
+    <!-- Favicon -->
+    <link href="~/Content/img/favicon.ico" rel="icon">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/KarnelTravelGuide.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/Content/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/all.min.css">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link rel="stylesheet" href="~/css/style.css">
+    <link rel="stylesheet" href="~/css/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="~/css/bootstrap-datetimepicker.min.css">
+
+    <!-- Libraries Stylesheet -->
+    <link rel="stylesheet" href="~/lib/tempusdominus/css/tempusdominus-bootstrap-4.min.css" />
+    <link rel="stylesheet" href="~/lib/owlcarousel/assets/owl.carousel.min.css">
+
+    <!-- Google Web Fonts -->
+    <link rel="stylesheet" href="~/css/googlewebfontpoppin.css">
+</head>
+<body>
+    <!-- Topbar Start -->
+    <div class="container-fluid bg-light pt-3 d-none d-lg-block">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
+                    <div class="d-inline-flex align-items-center">
+                        <p><i class="fa fa-envelope mr-2"></i>karneltravelguides@gmail.com</p>
+                        <p class="text-body px-3">|</p>
+                        <p><i class="fa fa-phone-alt mr-2"></i>+92 304 3123123</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center text-lg-right">
+                    <div class="d-inline-flex align-items-center">
+                        <a class="text-primary px-3" href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                        <a class="text-primary px-3" href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+                        <a class="text-primary px-3" href="https://linkedin.com"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="text-primary px-3" href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                        <a class="text-primary pl-3" href="https://youtube.com"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+
+    <!-- Navbar Start -->
+    <div class="container-fluid position-relative nav-bar p-0">
+        <div class="container-lg position-relative p-0 px-lg-3" style="z-index: 9;">
+            <nav class="navbar navbar-expand-lg bg-light navbar-light shadow-lg py-3 py-lg-0 pl-3 pl-lg-5">
+                <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+                    <h1 class="m-0 text-primary"><span class="text-dark">KARNEL</span>TRAVEL</h1>
+                </a>
+                <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-between px-3" id="navbarCollapse">
+                    <div class="navbar-nav ml-auto py-0">
+                        <a href="@Url.Action("Index", "Home")" class="nav-item nav-link @(ViewBag.ActivePage == "Index" ? "active" : "")">Home</a>
+                        <a href="@Url.Action("About", "Home")" class="nav-item nav-link @(ViewBag.ActivePage == "About" ? "active" : "")">About Us</a>
+                        <a href="@Url.Action("Index", "Search")" class="nav-item nav-link @(ViewBag.ActivePage == "Search" ? "active" : "")">Search</a>
+                        <div class="nav-item dropdown">
+                            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">Information</a>
+                            <div class="dropdown-menu border-0 rounded-0 m-0">
+                                <a href="@Url.Action("Destination", "Home")" class="dropdown-item @(ViewBag.ActivePage == "Destination" ? "active" : "")">Tourist Spots</a>
+                                <a href="@Url.Action("TravelInfo", "Home")" class="dropdown-item @(ViewBag.ActivePage == "TravelInfo" ? "active" : "")">Travel Information</a>
+                                <a href="@Url.Action("Hotels", "Home")" class="dropdown-item @(ViewBag.ActivePage == "Hotels" ? "active" : "")">Hotel Information</a>
+                                <a href="@Url.Action("Restaurants", "Home")" class="dropdown-item @(ViewBag.ActivePage == "Restaurants" ? "active" : "")">Restaurant Information</a>
+                                <a href="@Url.Action("Resorts", "Home")" class="dropdown-item @(ViewBag.ActivePage == "Resorts" ? "active" : "")">Resorts Information</a>
+                                <a href="@Url.Action("Packages", "Home")" class="dropdown-item @(ViewBag.ActivePage == "Packages" ? "active" : "")">Packages Information</a>
+                            </div>
+                        </div>
+                        <a href="@Url.Action("Contact", "Home")" class="nav-item nav-link @(ViewBag.ActivePage == "Contact" ? "active" : "")">Contact Us</a>
+                        @if (SignInManager.IsSignedIn(User))
+                        {
+                            <a href="@Url.Action("Dashboard", "Admin")" class="nav-item nav-link">Portal</a>
+                            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                                <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0">Logout</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a class="nav-item nav-link" id="register" asp-area="Identity" asp-page="/Account/Register">Register</a>
+                            <a class="nav-item nav-link" id="login" asp-area="Identity" asp-page="/Account/Login">Login</a>
+                        }
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <!-- Navbar End -->
+
+    @RenderBody()
+
+    <!-- Footer Start -->
+    <div class="container-fluid bg-dark text-white-50 py-5 px-sm-3 px-lg-5" style="margin-top: 90px;">
+        <div class="row pt-5">
+            <div class="col-lg-3 col-md-6 mb-5">
+                <a href="" class="navbar-brand">
+                    <h1 class="text-primary"><span class="text-white">KARNEL</span>TRAVELGUIDE</h1>
+                </a>
+                <p>Karnel Travel Guide offers comprehensive travel solutions, including transportation, accommodation, and tour packages to top tourist destinations within the country.</p>
+                <h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 5px;">Follow Us</h6>
+                <div class="d-flex justify-content-start">
+                    <a class="btn btn-outline-primary btn-square mr-2" href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary btn-square mr-2" href="https://facebook.com"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary btn-square mr-2" href="https://linkedin.com"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="btn btn-outline-primary btn-square" href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Our Services</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white-50 mb-2" href="@Url.Action("About", "Home")"><i class="fa fa-angle-right mr-2"></i>About Us</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Destination", "Home")"><i class="fa fa-angle-right mr-2"></i>Tourist Spots</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("TravelInfo", "Home")"><i class="fa fa-angle-right mr-2"></i>Travel Information</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Hotels", "Home")"><i class="fa fa-angle-right mr-2"></i>Hotel Information</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Restaurants", "Home")"><i class="fa fa-angle-right mr-2"></i>Restaurant Information</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Resorts", "Home")"><i class="fa fa-angle-right mr-2"></i>Resorts Information</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Useful Links</h5>
+                <div class="d-flex flex-column justify-content-start">
+                    <a class="text-white-50 mb-2" href="@Url.Action("About", "Home")"><i class="fa fa-angle-right mr-2"></i>About Us</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Search", "Home")"><i class="fa fa-angle-right mr-2"></i>Search</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Destination", "Home")"><i class="fa fa-angle-right mr-2"></i>Tourist Spots</a>
+                    <a class="text-white-50 mb-2" href="@Url.Action("Contact", "Home")"><i class="fa fa-angle-right mr-2"></i>Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-5">
+                <h5 class="text-white text-uppercase mb-4" style="letter-spacing: 5px;">Contact Us</h5>
+                <p><i class="fa fa-map-marker-alt mr-2"></i>123 Street, New York, USA</p>
+                <p><i class="fa fa-phone-alt mr-2"></i>+92 304 31231230</p>
+                <p><i class="fa fa-envelope mr-2"></i>karneltravelguides@gmail.com</p>
+                <h6 class="text-white text-uppercase mt-4 mb-3" style="letter-spacing: 5px;">Newsletter</h6>
+                <div class="w-100">
+                    <div class="input-group">
+                        <input type="text" class="form-control border-light" style="padding: 25px;" placeholder="Your Email">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary px-3">Sign Up</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid bg-dark text-white border-top py-4 px-sm-3 px-md-5" style="border-color: rgba(256, 256, 256, .1) !important;">
+        <div class="row">
+            <div class="col-lg-6 text-center text-md-left mb-3 mb-md-0">
+                <p class="m-0 text-white-50">
+                    Copyright &copy; @DateTime.Now.Year <a href="@Url.Action("Index", "Home")">Karnel Travel Guide</a>. All Rights Reserved.
+                </p>
+            </div>
+            <div class="col-lg-6 text-center text-md-right">
+                <p class="m-0 text-white-50">
+                    Designed by <a href="@Url.Action("Index", "Home")">Karnel Travel Guide</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- Template Javascript -->
+    <script src="~/js/jquery-3.6.0.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/ajax/moment.min.js"></script>
+    <script src="~/lib/ajax/moment-timezone-with-data.min.js"></script>
+    <script src="~/lib/tempusdominus/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="~/js/mail/jqBootstrapValidation.min.js"></script>
+    <script src="~/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/lib/easing/easing.min.js"></script>
+    <script src="~/js/bootstrap-datepicker.min.js"></script>
+    <script src="~/js/bootstrap-datetimepicker.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <!-- Contact Javascript File -->
+    <script src="~/js/main.js"></script>
+    <script src="~/js/mail/contact.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

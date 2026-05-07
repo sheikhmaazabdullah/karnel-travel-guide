@@ -1,0 +1,78 @@
+# ============================================================
+# KarnelTravelGuide — .gitignore
+# ASP.NET Core 8 MVC | Visual Studio | Windows
+# ============================================================
+
+# ----- SECRETS — NEVER COMMIT -----
+appsettings.json
+appsettings.Production.json
+*.pfx
+*.p12
+secrets.json
+.env
+
+# ----- BUILD OUTPUT -----
+bin/
+obj/
+out/
+publish/
+
+# ----- VISUAL STUDIO -----
+.vs/
+*.user
+*.suo
+*.wsuo
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# ----- RUNTIME / TEMP -----
+*.log
+*.temp
+*.tmp
+[Ll]og/
+[Ll]ogs/
+
+# ----- ENTITY FRAMEWORK -----
+# Migrations are intentionally INCLUDED (they document your schema history)
+# Snapshots are intentionally INCLUDED
+
+# ----- STORAGE / USER UPLOADS -----
+# Exclude real user photos but keep the folder structure
+wwwroot/storage/user/images/*
+!wwwroot/storage/user/images/.gitkeep
+
+# ----- VENDOR / CLIENT LIBRARIES -----
+wwwroot/vendor/
+wwwroot/lib/
+node_modules/
+
+# ----- LARGE ARCHIVES -----
+*.bak
+*.rar
+*.zip
+*.tar.gz
+
+# ----- IDE & OS -----
+.DS_Store
+Thumbs.db
+.vscode/
+# Note: Remove .vscode/ from gitignore if you want to share VS Code settings with collaborators
+
+# ----- TEMPLATE FILES (not your code) -----
+Gulpfile.js
+build-config.js
+hire-us.html
+documentation.html
+yarn.lock
+src/
+CHANGELOG.md
+
+# ----- APTECH ASSESSMENT DOCS (keep locally, not on GitHub) -----
+EProjectRequirementSRS/
+
+# ----- BACKUP DATABASES -----
+DataBaseSetup/*.bak
+
+# ----- LOCK FILES (temp Word) -----
+~$*

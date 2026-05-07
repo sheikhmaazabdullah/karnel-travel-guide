@@ -1,0 +1,52 @@
+@model List<KarnelTravelGuide.Models.TransportationService>
+@{
+    ViewData["Title"] = "Travel Information";
+    ViewBag.ActivePage = "TravelInfo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Header Start -->
+<div class="container-fluid page-header">
+    <div class="container">
+        <div class="d-flex flex-column align-items-center justify-content-center" style="min-height: 400px">
+            <h3 class="display-4 text-white text-uppercase">Transportation Service</h3>
+            <div class="d-inline-flex text-white">
+                <p class="m-0 text-uppercase"><a class="text-white" href="@Url.Action("Index", "Home")">Home</a></p>
+                <i class="fa fa-angle-double-right pt-1 px-3"></i>
+                <p class="m-0 text-uppercase">Transportation Service</p>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Header End -->
+<!-- Search Start -->
+<partial name="_HomeSearchPartial" model="new KarnelTravelGuide.Models.SearchViewModel()" />
+<!-- Search End -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="text-center mb-3 pb-3">
+            <h6 class="text-primary text-uppercase" style="letter-spacing: 5px;">Travel Information</h6>
+            <h1>Transportation Services</h1>
+        </div>
+        <div class="row">
+            @foreach (var service in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card h-100">
+                        <img class="card-img-top" src="@(service.Image != null ? "/storage/transportationservices/images/" + service.Image : "/Content/img/fallback.jpg")" alt="@service.Name">
+                        <div class="card-body">
+                            <h5 class="card-title">@service.Name</h5>
+                            <p class="card-text">
+                                @(service.City != null ? service.City.Name : "Unknown City"),
+                                @(service.City?.Country != null ? service.City.Country.Name : "Unknown Country")
+                            </p>
+                            <p class="card-text">Rate per Km: @service.RatePerKm.ToString("C")</p>
+                            <p class="card-text">Guider: @(service.Guider != null ? service.Guider.UserName : "Unknown Guider")</p>
+                            <a href="@Url.Action("Details", "TravelInfo", new { id = service.Id })" class="btn btn-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

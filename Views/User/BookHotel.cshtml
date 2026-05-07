@@ -1,0 +1,50 @@
+@model KarnelTravelGuide.Models.Hotel
+
+@{
+    ViewData["Title"] = "Book Hotel";
+    Layout = "~/Views/Shared/_ContentNavbarLayout.cshtml";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">Book @(Model?.Name ?? "Hotel")</h4>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <img src="@(Model?.Image ?? "/img/default-hotel.jpg")" class="card-img-top" alt="@(Model?.Name ?? "Hotel")" style="height: 200px; object-fit: cover;">
+                <div class="card-body">
+                    <p>@(Model?.Description ?? "No description available.")</p>
+                    <p><strong>Price per Night:</strong> $@(Model?.PricePerNight ?? 0)</p>
+                    <p><strong>Location:</strong> @(Model?.City?.Name ?? "Unknown"), @(Model?.City?.Country?.Name ?? "Unknown")</p>
+                    @if (ViewData.ModelState.ErrorCount > 0)
+                    {
+                        <div class="alert alert-danger" role="alert">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+                    <form asp-action="BookHotel" asp-controller="User" method="post">
+                        <input type="hidden" name="id" value="@(Model?.Id ?? Guid.Empty)" />
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="date" class="form-control" id="checkInDate" name="checkInDate" required />
+                            <label for="checkInDate">Check-In Date</label>
+                        </div>
+                        <div class="form-floating form-floating-outline mb-4">
+                            <input type="date" class="form-control" id="checkOutDate" name="checkOutDate" required />
+                            <label for="checkOutDate">Check-Out Date</label>
+                        </div>
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-primary">Book Now</button>
+                            <a asp-action="Dashboard" asp-controller="User" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
