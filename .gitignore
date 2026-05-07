@@ -74,5 +74,22 @@ EProjectRequirementSRS/
 # ----- BACKUP DATABASES -----
 DataBaseSetup/*.bak
 
+# Template build tools (already on disk, now untracked)
+package.json
+webpack.config.js
+
+# Development settings file
+appsettings.Development.json
+
+# Third-party vendor CSS/JS (do not version control)
+wwwroot/css/scss/bootstrap/
+wwwroot/Content/fontawesome/
+wwwroot/css/backend-plugin.min.css
+wwwroot/css/backend.css
+wwwroot/css/demo.css
+wwwroot/css/line-awesome.min.css
+wwwroot/css/remixicon.css
+wwwroot/css/all.min.css
+
 # ----- LOCK FILES (temp Word) -----
 ~$*
