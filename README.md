@@ -121,25 +121,29 @@ file uploads, email notifications, Google OAuth, and a mock payment flow.
 
 | Home Page                                  | Search                                    | Tourist Spots                                           |
 | ------------------------------------------ | ----------------------------------------- | ------------------------------------------------------- |
-| ![Home](docs/screenshots/01-home-page.png) | ![Search](docs/screenshots/02-search.png) | ![Tourist Spots](docs/screenshots/03-tourist-spots.png) |
+| ![Home](docs/screenshots/01-home-page.jpg) | ![Search](docs/screenshots/02-search.jpg) | ![Tourist Spots](docs/screenshots/03-tourist-spots.jpg) |
 
 ### Listings
 
-| Hotels                                           | Packages                                      | Transportation                                  |
-| ------------------------------------------------ | --------------------------------------------- | ----------------------------------------------- |
-| ![Hotels](docs/screenshots/04-hotel-listing.png) | ![Packages](docs/screenshots/05-packages.png) | ![Transport](docs/screenshots/06-transport.png) |
+| Hotels                                           | Restaurants                                       | Resorts                                       |
+| ------------------------------------------------ | ------------------------------------------------- | --------------------------------------------- |
+| ![Hotels](docs/screenshots/04-hotel-listing.jpg) | ![Restaurants](docs/screenshots/05-restaurants.jpg) | ![Resorts](docs/screenshots/06-resorts.jpg)   |
+
+| Packages                                      | Transportation                                  |
+| --------------------------------------------- | ----------------------------------------------- |
+| ![Packages](docs/screenshots/07-packages.jpg) | ![Transport](docs/screenshots/08-transport.jpg) |
 
 ### Dashboards
 
-| Admin Dashboard                                   | Vendor Dashboard                                    | User Dashboard                                  |
-| ------------------------------------------------- | --------------------------------------------------- | ----------------------------------------------- |
-| ![Admin](docs/screenshots/07-admin-dashboard.png) | ![Vendor](docs/screenshots/08-vendor-dashboard.png) | ![User](docs/screenshots/09-user-dashboard.png) |
+| Admin Dashboard                                   | Vendor Dashboard                                    | Customer Dashboard                                  |
+| ------------------------------------------------- | --------------------------------------------------- | --------------------------------------------------- |
+| ![Admin](docs/screenshots/09-admin-dashboard.jpg) | ![Vendor](docs/screenshots/10-vendor-dashboard.jpg) | ![User](docs/screenshots/11-user-dashboard.jpg)     |
 
 ### Auth Flows
 
 | Login                                   | Register                                      | Role Selection                                   |
 | --------------------------------------- | --------------------------------------------- | ------------------------------------------------ |
-| ![Login](docs/screenshots/10-login.png) | ![Register](docs/screenshots/11-register.png) | ![Roles](docs/screenshots/12-role-selection.png) |
+| ![Login](docs/screenshots/12-login.jpg) | ![Register](docs/screenshots/13-register.jpg) | ![Roles](docs/screenshots/14-role-selection.jpg) |
 
 ---
 
@@ -182,8 +186,6 @@ Controllers (15 controllers, role-scoped actions)
 └──► Views (Razor, Bootstrap 5)
 
 ### Database Schema
-
-![ER Diagram](docs/er-diagram.png)
 
 _Key entities: User → Booking → (Hotel | Package | TransportationService),
 TouristPoint ← TouristPointLike, Package ↔ TouristPoint (many-to-many via PackageTouristPoint)_
